@@ -1,5 +1,7 @@
 # AR Stack
 
+[![Download on the App Store](appstore.svg)](https://apps.apple.com/us/app/ar-block-stack/id6811386846)
+
 ![demo](demo.gif)
 
 ## About
@@ -11,7 +13,7 @@ The bulk of this code was written by [Xander Xu](https://github.com/XanderXu/ARS
 ## Changes
 * The app shows you all detected planes and allows you to move the game location to within any of them.
 * The blocks now cycle through a random series of colors matched to the original game.
-* The session information label, debug options, and FPS bar have been hidden under the `Debug` button.
+* The session info label, debug options, and FPS bar are hidden under a debug-only `Debug` button.
 * The AR Coaching Overlay view has been added to aid with establishing the scene instead.
 * A slight shadow has been added to the text so it is hopefully easier to see.
 * The `GameScene` was raised so the game never goes below the plane you are playing it on.
@@ -21,6 +23,7 @@ The bulk of this code was written by [Xander Xu](https://github.com/XanderXu/ARS
 * There is now an app icon, which I might have taken from the original Stack game.
 * The launch screen is a little bit nicer and the main screen takes up the full screen.
 * The app's settings have been updated according to Xcode's recommendations.
+* The app now supports landscape on both iPhone and iPad.
 * The code itself has been commented fully with the help of ChatGPT, and `MARK` lines label each section.
 
 ## Installation
@@ -34,7 +37,7 @@ Hopefully this goes without saying, but you need Xcode, which is only available 
 
 #### Notes
 You must connect a physical device to your computer to run this, as a simulator does not support AR tracking. <br>
-The device must be either an iPhone or iPad running iOS 16.0 or newer.
+The device must be either an iPhone or iPad running iOS 17.0 or newer.
 
 ## SDKs
 * [ARKit](https://developer.apple.com/documentation/arkit/) - Integrate hardware sensing features to produce augmented reality apps and games.
@@ -57,6 +60,8 @@ If you find any, feel free to open up a new issue or even better, create a pull 
 - [x] *Degraded-Tracking Recovery:* content rebuilds on recovery and plane detection re-enables after a game.
 - [x] *Game Never Paused:* taps and block movement now gated on `trackingState` until it recovers.
 - [x] *Label Alignment:* fixed the debug button's `contentVerticalAlignment` to match that of the status's.
+- [x] *High Score Lost:* now saved as you play instead of only when the game ends.
+- [x] *Blocks Never Grew Back:* a streak of perfect drops now widens the block again.
 
 ## Contributors
 Sachin Agrawal: I'm a self-taught programmer who knows many languages and I'm into app, game, and web development. For more information, check out my website or Github profile. If you would like to contact me, my email is [github@sachin.email](mailto:github@sachin.email).

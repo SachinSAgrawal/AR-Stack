@@ -120,7 +120,12 @@ class ViewController: UIViewController, ARCoachingOverlayViewDelegate {
         // Hide the play button and session label to start
         playButton.isHidden = true
         sessionInfoLabel.isHidden = true
-        
+
+        // Show the debug toggle only in development builds
+        #if !DEBUG
+        debugToggle.isHidden = true
+        #endif
+
         // Set the view's delegate
         sceneView.delegate = self
         
@@ -289,6 +294,8 @@ class ViewController: UIViewController, ARCoachingOverlayViewDelegate {
     
     // Action triggered when the debug toggle is clicked
     @IBAction func debugToggleClick(_ sender: UIButton) {
+        // Ignore the toggle outside development builds
+        #if DEBUG
         if !sceneView.showsStatistics {
             // Show statistics such as FPS and timing information along with some debug options
             sceneView.showsStatistics = true
@@ -300,6 +307,7 @@ class ViewController: UIViewController, ARCoachingOverlayViewDelegate {
             sceneView.debugOptions = []
             sessionInfoLabel.isHidden = true
         }
+        #endif
     }
     
     // MARK: Screen Tap
@@ -422,6 +430,9 @@ class ViewController: UIViewController, ARCoachingOverlayViewDelegate {
             // Update previous position and increment height
             previousPosition = currentBoxNode.position
             height += 1
+
+            // Save the high score as it climbs so resetting or leaving mid-game keeps it
+            updateHighestScore(score: height)
         }
     }
     
@@ -465,17 +476,17 @@ extension ViewController {
             // Increment the count of perfect matches
             perfectMatches += 1
             
-            // If there are 7 or more perfect matches and the current block size is less than 1, increase its size slightly
-            if perfectMatches >= 7 && currentSize.z < 1 {
-                newSize.z += 0.005
-            }
-            
             // Calculate the offset and absolute offset between the current and previous positions
             offset = previousPosition - currentPosition
             absoluteOffset = offset.absoluteValue()
             
             // Calculate the new size of the block after considering the offset
             newSize = currentSize - absoluteOffset
+            
+            // Grow the block slightly after 7 or more perfect matches without passing its starting size
+            if perfectMatches >= 7 {
+                newSize.z = min(newSize.z + 0.005, Float(boxLengthWidth))
+            }
         } else if height % 2 != 0 && absoluteOffset.x <= 0.005 {
             // Play a sound and haptic indicating a perfect fit
             playSound(sound: "PerfectFit")
@@ -488,17 +499,17 @@ extension ViewController {
             // Increment the count of perfect matches
             perfectMatches += 1
             
-            // If there are 7 or more perfect matches and the current block size is less than 1, increase its size slightly
-            if perfectMatches >= 7 && currentSize.x < 1 {
-                newSize.x += 0.005
-            }
-            
             // Calculate the offset and absolute offset between the current and previous positions
             offset = previousPosition - currentPosition
             absoluteOffset = offset.absoluteValue()
             
             // Calculate the new size of the block after considering the offset
             newSize = currentSize - absoluteOffset
+            
+            // Grow the block slightly after 7 or more perfect matches without passing its starting size
+            if perfectMatches >= 7 {
+                newSize.x = min(newSize.x + 0.005, Float(boxLengthWidth))
+            }
         } else {
             // Reset perfectMatches if there is no perfect match
             perfectMatches = 0
